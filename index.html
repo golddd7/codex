@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assistente Financeiro Pessoal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Assistente financeiro pessoal</p>
+        <h1>Controle financeiro simples e automático.</h1>
+        <p>
+          Registre entradas e saídas. O app calcula o que pode gastar e quanto
+          precisa guardar para atingir suas metas.
+        </p>
+      </div>
+      <button class="primary" id="open-movement">Adicionar movimentação</button>
+    </header>
+
+    <main class="grid">
+      <section class="card summary">
+        <h2>Dashboard principal</h2>
+        <div class="summary-grid">
+          <div>
+            <span>Saldo atual</span>
+            <strong id="current-balance">R$ 0</strong>
+          </div>
+          <div>
+            <span>Entradas do mês</span>
+            <strong id="month-income">R$ 0</strong>
+          </div>
+          <div>
+            <span>Saídas do mês</span>
+            <strong id="month-expense">R$ 0</strong>
+          </div>
+          <div>
+            <span>Quanto ainda pode gastar</span>
+            <strong id="remaining-budget">R$ 0</strong>
+          </div>
+          <div>
+            <span>Guardar este mês</span>
+            <strong id="monthly-savings">R$ 0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card instructions">
+        <h2>Instruções do mês</h2>
+        <p id="instructions-text">
+          Para atingir suas metas, você deve guardar R$ 0 este mês. Seu limite de
+          gastos variáveis é R$ 0.
+        </p>
+      </section>
+
+      <section class="card movements">
+        <h2>Movimentações</h2>
+        <ul id="movement-list" class="list"></ul>
+      </section>
+
+      <section class="card monthly">
+        <h2>Resumo mensal automático</h2>
+        <div class="monthly-grid">
+          <div>
+            <span>Total que entrou</span>
+            <strong id="monthly-total-income">R$ 0</strong>
+          </div>
+          <div>
+            <span>Total que saiu</span>
+            <strong id="monthly-total-expense">R$ 0</strong>
+          </div>
+          <div>
+            <span>Saldo do mês</span>
+            <strong id="monthly-balance">R$ 0</strong>
+          </div>
+        </div>
+        <div class="category">
+          <h3>Gastos por categoria</h3>
+          <div id="category-bars"></div>
+        </div>
+      </section>
+
+      <section class="card fixed">
+        <h2>Gastos fixos mensais</h2>
+        <form id="fixed-form" class="form">
+          <input type="text" name="name" placeholder="Nome da despesa" required />
+          <input
+            type="number"
+            name="value"
+            placeholder="Valor"
+            min="0"
+            step="0.01"
+            required
+          />
+          <button type="submit" class="secondary">Adicionar gasto fixo</button>
+        </form>
+        <ul id="fixed-list" class="list"></ul>
+      </section>
+
+      <section class="card forecast">
+        <h2>Previsão do mês</h2>
+        <div class="forecast-grid">
+          <div>
+            <span>Quanto ainda pode ser gasto</span>
+            <strong id="forecast-spend">R$ 0</strong>
+          </div>
+          <div>
+            <span>Quanto vai sobrar mantendo o padrão</span>
+            <strong id="forecast-leftover">R$ 0</strong>
+          </div>
+          <div>
+            <span>Saldo previsto (com gastos fixos)</span>
+            <strong id="forecast-balance">R$ 0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card goals">
+        <h2>Metas financeiras</h2>
+        <form id="goal-form" class="form">
+          <input type="text" name="name" placeholder="Nome da meta" required />
+          <input
+            type="number"
+            name="value"
+            placeholder="Valor total"
+            min="0"
+            step="0.01"
+            required
+          />
+          <input type="month" name="deadline" required />
+          <button type="submit" class="secondary">Adicionar meta</button>
+        </form>
+        <div id="goal-list" class="goal-list"></div>
+      </section>
+    </main>
+
+    <dialog id="movement-dialog" class="dialog">
+      <form method="dialog" id="movement-form" class="form">
+        <h3>Nova movimentação</h3>
+        <input type="date" name="date" required />
+        <select name="type" required>
+          <option value="income">Entrada</option>
+          <option value="expense">Saída</option>
+        </select>
+        <input
+          type="number"
+          name="value"
+          placeholder="Valor"
+          min="0"
+          step="0.01"
+          required
+        />
+        <select name="category" required>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Aluguel">Aluguel</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Contas">Contas</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <input type="text" name="note" placeholder="Observação (opcional)" />
+        <div class="dialog-actions">
+          <button type="button" class="ghost" id="close-dialog">Cancelar</button>
+          <button type="submit" class="primary">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
